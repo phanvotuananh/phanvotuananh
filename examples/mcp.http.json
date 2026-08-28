@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "openmetadata": {
+      "type": "http",
+      "url": "https://openmetadata.company.vn/mcp",
+      "headers": {
+        "Authorization": "Bearer ${OPENMETADATA_JWT_TOKEN}"
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "openmetadata": {
+      "command": "uvx",
+      "args": ["mcp-openmetadata"],
+      "env": {
+        "OPENMETADATA_HOST_PORT": "${OPENMETADATA_HOST_PORT:-http://localhost:8585}",
+        "OPENMETADATA_JWT_TOKEN": "${OPENMETADATA_JWT_TOKEN}"
+      }
+    }
+  }
+}

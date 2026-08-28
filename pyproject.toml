@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omdq"
+version = "0.1.0"
+description = "Check that one column name has exactly one description across every table in OpenMetadata"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = [
+    "requests>=2.28",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.2"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+omdq = "omdq.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["omdq*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

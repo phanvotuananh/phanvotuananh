@@ -1,0 +1,12 @@
+# Cach dien giai chuan cho tung column name.
+# Column name nao co mat o day thi bat buoc dung dung cau chu nay;
+# khac di se bi bao la glossary_mismatch, ke ca khi moi bang deu thong nhat
+# mot cach viet khac.
+
+customer_id: Ma dinh danh duy nhat cua khach hang.
+order_id: Ma dinh danh duy nhat cua don hang.
+total_amount: Tong gia tri giao dich, don vi VND.
+currency_code: Ma tien te theo chuan ISO 4217.
+country_code: Ma quoc gia theo chuan ISO 3166-1 alpha-2.
+created_at: Thoi diem ban ghi duoc tao, theo mui gio UTC.
+updated_at: Thoi diem ban ghi duoc cap nhat lan cuoi, theo mui gio UTC.

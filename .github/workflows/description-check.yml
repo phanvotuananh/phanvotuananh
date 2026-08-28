@@ -1,0 +1,53 @@
+# Quet catalog dinh ky va bao loi khi co column name bi dien giai khac nhau.
+#
+# Can hai secret:
+#   OPENMETADATA_HOST_PORT   vi du https://openmetadata.company.vn
+#   OPENMETADATA_JWT_TOKEN   token cua bot user co quyen ViewAll tren tables
+
+name: description-check
+
+on:
+  schedule:
+    - cron: "0 22 * * *"   # 05:00 gio Viet Nam
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e .
+
+      - name: Verify the connection
+        env:
+          OPENMETADATA_HOST_PORT: ${{ secrets.OPENMETADATA_HOST_PORT }}
+          OPENMETADATA_JWT_TOKEN: ${{ secrets.OPENMETADATA_JWT_TOKEN }}
+        run: omdq check-connection --mcp-config examples/mcp.json
+
+      - name: Scan the catalogue
+        id: scan
+        env:
+          OPENMETADATA_HOST_PORT: ${{ secrets.OPENMETADATA_HOST_PORT }}
+          OPENMETADATA_JWT_TOKEN: ${{ secrets.OPENMETADATA_JWT_TOKEN }}
+        run: |
+          omdq scan \
+            --mcp-config examples/mcp.json \
+            --config config/omdq.example.yaml \
+            --out out/ \
+            --fix-csv out/fixes.csv \
+            --fail-on conflict_semantic
+
+      - name: Publish the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: description-report
+          path: out/
+          retention-days: 30
+
+      - name: Summarise on the run page
+        if: always()
+        run: cat out/report.md >> "$GITHUB_STEP_SUMMARY" || true
